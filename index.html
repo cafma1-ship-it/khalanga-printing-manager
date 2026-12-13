@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142b3b"><meta name="description" content="Khalanga Printing & Branding business manager">
+<link rel="manifest" href="manifest.json">
+<title>Printing Business Manager</title>
+<style>
+:root{--navy:#142b3b;--blue:#1e526d;--teal:#087e78;--bg:#f3f6f8;--ink:#17212b;--muted:#657583;--line:#dce4e9;--white:#fff;--red:#b83c42;--green:#16794b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:17px 16px 14px;position:sticky;top:0;z-index:5}
+.brand{font-size:17px;font-weight:800;letter-spacing:.2px}.sub{font-size:12px;color:#c6d6df;margin-top:3px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:66px;z-index:4}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 12px;font-weight:650;color:#344654}
+nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{max-width:900px;margin:auto;padding:15px 13px 90px}.page{display:none}.page.active{display:block}
+h2{font-size:21px;margin:6px 0 14px}h3{font-size:16px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px #142b3b08}
+.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:24px;display:block;margin-top:5px}.green{color:var(--green)}.red{color:var(--red)}
+label{display:block;font-size:12px;font-weight:700;color:#536574;margin:10px 0 5px}
+input,select,textarea{width:100%;border:1px solid #cbd6dd;border-radius:10px;padding:11px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:78px;resize:vertical}
+button{cursor:pointer}.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--navy);color:#fff;font-weight:700}.btn.alt{background:#e8f0f4;color:var(--navy)}.btn.teal{background:var(--teal)}.btn.danger{background:#fff0f0;color:var(--red);border:1px solid #f0caca}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:11px;text-transform:uppercase}
+.item{padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.muted{color:var(--muted);font-size:12px}.pill{font-size:11px;background:#e9f2f5;color:#28546a;border-radius:20px;padding:4px 8px}
+.mic{font-size:24px;border-radius:50%;width:54px;height:54px;background:#e2f4f1;color:#087e78;border:2px solid #9bd8cf}
+.notice{font-size:12px;background:#fff8e7;border:1px solid #f1dfad;padding:10px;border-radius:10px;color:#71571c;line-height:1.45}
+.empty{color:var(--muted);padding:14px 0;text-align:center}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:9px 13px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:8px;z-index:6}
+footer span{font-size:10px;color:var(--muted);text-align:center}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}main{padding-top:22px}nav{top:66px}}
+@media print{header,nav,footer,.no-print{display:none!important}body{background:white}main{padding:0}.page{display:none!important}#invoicePrint{display:block!important}.card{box-shadow:none;border:0}}
+</style>
+</head>
+<body>
+<header><div class="brand">KHALANGA PRINTING & BRANDING</div><div class="sub">PRINTING BUSINESS MANAGER · ZAR</div></header>
+<nav id="tabs">
+<button class="active" data-page="dashboard">Overview</button><button data-page="voice">Voice</button><button data-page="jobs">Jobs</button><button data-page="invoices">Invoices</button><button data-page="income">Income</button><button data-page="expenses">Expenses</button><button data-page="stock">Stock</button><button data-page="reports">Reports</button><button data-page="customers">Customers</button><button data-page="adviser">AI Adviser</button><button data-page="settings">Settings</button>
+</nav>
+<main>
+<section id="dashboard" class="page active">
+<h2>Business overview</h2><div class="muted" id="today"></div>
+<div class="grid" style="margin-top:12px">
+<div class="card metric"><small>Income received</small><strong id="mIncome">R0.00</strong></div>
+<div class="card metric"><small>Expenses</small><strong id="mExpense">R0.00</strong></div>
+<div class="card metric"><small>Net cash position</small><strong id="mProfit" class="green">R0.00</strong></div>
+<div class="card metric"><small>Unpaid invoices</small><strong id="mDue">R0.00</strong></div>
+</div>
+<div class="card"><h3>Quick actions</h3><div class="actions"><button class="btn" onclick="showPage('jobs')">＋ New job</button><button class="btn teal" onclick="showPage('voice')">🎙 Record by voice</button><button class="btn alt" onclick="showPage('invoices')">＋ Create invoice</button><button class="btn alt" onclick="showPage('expenses')">＋ Add expense</button></div></div>
+<div class="card"><h3>Recent activity</h3><div id="recent"></div></div>
+<div class="notice">Starter version: records are saved on this device/browser. Use Settings → Export backup regularly. Shared staff access across multiple phones requires a secure online database and staff accounts, which is not connected in this first build.</div>
+</section>
+
+<section id="voice" class="page"><h2>Voice assistant</h2><div class="card">
+<p>Tap the microphone and speak naturally. Example: “Customer Thabo, 200 business cards, charged 450 rand, received 250 rand deposit.”</p>
+<div style="display:flex;align-items:center;gap:12px"><button class="mic" id="micBtn" aria-label="Start voice recording">🎙</button><div><b id="voiceStatus">Ready to listen</b><div class="muted">Speech recognition depends on browser support and may require internet.</div></div></div>
+<label>Recognised words / enter manually</label><textarea id="voiceText" placeholder="Your spoken words will appear here..."></textarea>
+<div class="actions"><button class="btn teal" onclick="parseVoice()">Read and prepare entry</button><button class="btn alt" onclick="document.getElementById('voiceText').value=''">Clear</button></div>
+<div id="voiceResult" class="muted" style="margin-top:10px"></div>
+</div>
+<div class="card"><h3>What you can say</h3><div class="item">“New job for Maria, 3 pull-up banners, total 1800, deposit 900.”</div><div class="item">“Paid 650 rand for two metres of printable vinyl.”</div><div class="item">“Received 500 rand from Mr Mulaudzi for invoice 12.”</div></div></section>
+
+<section id="jobs" class="page"><h2>Printing jobs</h2><div class="card"><h3>Record a job</h3>
+<div class="row"><div><label>Customer</label><input id="jobCustomer" placeholder="Customer name"></div><div><label>Job date</label><input id="jobDate" type="date"></div></div>
+<label>Job / product description</label><input id="jobDesc" placeholder="e.g. 500 business cards">
+<div class="row"><div><label>Quantity</label><input id="jobQty" type="number" min="1" value="1"></div><div><label>Selling price (R)</label><input id="jobPrice" type="number" min="0" step=".01"></div></div>
+<div class="row"><div><label>Estimated material cost (R)</label><input id="jobCost" type="number" min="0" step=".01"></div><div><label>Deposit received (R)</label><input id="jobDeposit" type="number" min="0" step=".01" value="0"></div></div>
+<label>Status</label><select id="jobStatus"><option>New</option><option>In progress</option><option>Ready for collection</option><option>Completed</option></select>
+<div class="actions"><button class="btn" onclick="addJob()">Save job</button></div></div><div class="card"><h3>Job register</h3><div id="jobList"></div></div></section>
+
+<section id="invoices" class="page"><h2>Invoices & quotations</h2><div class="card"><h3>Create document</h3>
+<label>Document type</label><select id="docType"><option>Invoice</option><option>Quotation</option></select>
+<div class="row"><div><label>Customer name</label><input id="invCustomer" placeholder="Customer / company"></div><div><label>Customer contact</label><input id="invContact" placeholder="Phone or email"></div></div>
+<label>Description</label><textarea id="invDesc" placeholder="e.g. 500 business cards, full colour"></textarea>
+<div class="row"><div><label>Quantity</label><input id="invQty" type="number" value="1" min="1"></div><div><label>Unit price (R)</label><input id="invUnit" type="number" step=".01"></div></div>
+<div class="row"><div><label>Amount paid (R)</label><input id="invPaid" type="number" step=".01" value="0"></div><div><label>Due date</label><input id="invDue" type="date"></div></div>
+<div class="actions"><button class="btn" onclick="makeInvoice()">Create & preview</button></div></div>
+<div class="card"><h3>Saved documents</h3><div id="invoiceList"></div></div>
+<div class="card" id="invoicePrint" style="display:none"></div>
+</section>
+
+<section id="income" class="page"><h2>Other income & payments</h2><div class="card"><h3>Record income</h3><label>Source / description</label><input id="incDesc" placeholder="Design fee, walk-in sale, customer payment">
+<div class="row"><div><label>Amount received (R)</label><input id="incAmount" type="number" step=".01"></div><div><label>Date</label><input id="incDate" type="date"></div></div>
+<label>Payment method</label><select id="incMethod"><option>EFT</option><option>Cash</option><option>Card</option><option>Other</option></select><div class="actions"><button class="btn" onclick="addIncome()">Save income</button></div></div><div class="card"><h3>Income register</h3><div id="incomeList"></div></div></section>
+
+<section id="expenses" class="page"><h2>Expenses</h2><div class="card"><h3>Record expense</h3><label>Description</label><input id="expDesc" placeholder="e.g. monthly machine rental">
+<div class="row"><div><label>Category</label><select id="expCat"><option>Fixed expense</option><option>Stock / materials</option><option>Staff salary</option><option>Utilities</option><option>Maintenance</option><option>Transport</option><option>Marketing</option><option>Other</option></select></div><div><label>Amount (R)</label><input id="expAmount" type="number" step=".01"></div></div>
+<div class="row"><div><label>Date</label><input id="expDate" type="date"></div><div><label>Supplier</label><input id="expSupplier" placeholder="Optional"></div></div><div class="actions"><button class="btn" onclick="addExpense()">Save expense</button></div></div><div class="card"><h3>Expense register</h3><div id="expenseList"></div></div></section>
+
+<section id="stock" class="page"><h2>Stock & materials</h2><div class="card"><h3>Add stock purchase</h3><label>Material</label><input id="stockName" placeholder="Printable vinyl, banner, T-shirt vinyl...">
+<div class="row"><div><label>Quantity purchased</label><input id="stockQty" type="number" step=".01"></div><div><label>Unit</label><input id="stockUnit" placeholder="metres, rolls, sheets"></div></div>
+<div class="row"><div><label>Total cost (R)</label><input id="stockCost" type="number" step=".01"></div><div><label>Supplier</label><input id="stockSupplier"></div></div><div class="actions"><button class="btn" onclick="addStock()">Save purchase & expense</button></div></div><div class="card"><h3>Stock purchase history</h3><div id="stockList"></div></div></section>
+
+<section id="reports" class="page"><h2>Financial reports</h2><div class="card"><h3>Period</h3><div class="row"><div><label>From</label><input id="reportFrom" type="date"></div><div><label>To</label><input id="reportTo" type="date"></div></div><div class="actions"><button class="btn" onclick="renderReports()">Generate report</button><button class="btn alt" onclick="window.print()">Print / Save PDF</button></div></div><div class="card" id="reportOutput"></div></section>
+
+<section id="customers" class="page"><h2>Customers</h2><div class="card"><h3>Customer history</h3><p class="muted">Customers are automatically listed from jobs and invoices. Keep names consistent when recording work.</p><div id="customerList"></div></div></section>
+
+<section id="adviser" class="page"><h2>Business analysis & growth</h2><div class="card"><h3>Business health check</h3><p class="muted">Recommendations are calculated from the records saved in this app. More accurate records produce better insights.</p><div id="analysis"></div><button class="btn teal" onclick="renderAnalysis()">Analyse my business</button></div>
+<div class="card"><h3>Sales actions</h3><ul><li>Contact previous customers with a monthly promotion and samples of recent work.</li><li>Build packages: business starter pack, event branding pack and shop branding pack.</li><li>Ask satisfied customers for referrals and permission to display finished work.</li><li>Track which adverts generate enquiries and paid orders.</li><li>Quote material, labour, machine time, wastage and overheads before setting prices.</li></ul></div>
+<div class="card"><h3>Technology learning plan</h3><ol><li>AI-assisted artwork concepts and image cleanup.</li><li>Vector workflow: CorelDRAW / Illustrator, print bleed and cut contours.</li><li>Colour management, RIP software and printer maintenance.</li><li>DTF, sublimation and eco-solvent workflow comparisons.</li><li>Short-form video adverts and local digital marketing.</li></ol></div></section>
+
+<section id="settings" class="page"><h2>Settings & backup</h2><div class="card"><h3>Business details</h3><label>Business name</label><input id="setBusiness" value="Khalanga Printing & Branding"><label>Phone / email / address</label><textarea id="setContact" placeholder="Enter business contact details and address"></textarea><label>Banking details for invoices</label><textarea id="setBank" placeholder="Bank, account holder, account number, branch code"></textarea><div class="actions"><button class="btn" onclick="saveSettings()">Save details</button></div></div>
+<div class="card"><h3>Data backup</h3><p class="muted">Export a JSON backup regularly and keep it somewhere safe. Restore it if you change phones or clear browser data.</p><div class="actions"><button class="btn" onclick="exportBackup()">Export backup</button><button class="btn alt" onclick="document.getElementById('restoreFile').click()">Restore backup</button><input id="restoreFile" type="file" accept=".json" hidden onchange="restoreBackup(event)"></div></div>
+<div class="notice">Privacy & access: this first version has no online staff accounts or cloud sync. Anyone with access to this browser profile may be able to view its records. Do not store sensitive customer or banking data on a shared/unlocked phone.</div></section>
+</main>
+<footer><span>▦<br>Overview</span><span>🎙<br>Voice</span><span>▤<br>Jobs</span><span>R<br>Finance</span><span>⚙<br>More</span></footer>
+<script>
+const KEY='khalanga_print_manager_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"jobs":[],"invoices":[],"income":[],"expenses":[],"stock":[],"settings":{}}');
+const money=n=>'R'+(Number(n)||0).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=()=>new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function el(id){return document.getElementById(id)}
+function val(id){return el(id).value.trim()}
+function num(id){return Number(el(id).value)||0}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='reports')renderReports();if(id==='adviser')renderAnalysis();window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+el('today').textContent=new Date().toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+['jobDate','incDate','expDate'].forEach(x=>el(x).value=today());
+el('reportFrom').value=new Date(new Date().getFullYear(),new Date().getMonth(),1).toISOString().slice(0,10);el('reportTo').value=today();
+function addJob(){if(!val('jobCustomer')||!val('jobDesc')||num('jobPrice')<=0)return alert('Enter customer, job description and a selling price.');db.jobs.unshift({id:Date.now(),date:val('jobDate')||today(),customer:val('jobCustomer'),desc:val('jobDesc'),qty:num('jobQty'),price:num('jobPrice'),cost:num('jobCost'),paid:num('jobDeposit'),status:val('jobStatus')});['jobCustomer','jobDesc','jobPrice','jobCost'].forEach(x=>el(x).value='');el('jobDeposit').value=0;save();alert('Job saved.')}
+function addIncome(){if(!val('incDesc')||num('incAmount')<=0)return alert('Enter a description and amount.');db.income.unshift({date:val('incDate')||today(),desc:val('incDesc'),amount:num('incAmount'),method:val('incMethod')});el('incDesc').value='';el('incAmount').value='';save()}
+function addExpense(){if(!val('expDesc')||num('expAmount')<=0)return alert('Enter a description and amount.');db.expenses.unshift({date:val('expDate')||today(),desc:val('expDesc'),category:val('expCat'),amount:num('expAmount'),supplier:val('expSupplier')});el('expDesc').value='';el('expAmount').value='';el('expSupplier').value='';save()}
+function addStock(){if(!val('stockName')||num('stockQty')<=0||num('stockCost')<=0)return alert('Enter material, quantity and cost.');let s={date:today(),name:val('stockName'),qty:num('stockQty'),unit:val('stockUnit'),cost:num('stockCost'),supplier:val('stockSupplier')};db.stock.unshift(s);db.expenses.unshift({date:s.date,desc:'Stock: '+s.name,category:'Stock / materials',amount:s.cost,supplier:s.supplier});['stockName','stockQty','stockUnit','stockCost','stockSupplier'].forEach(x=>el(x).value='');save();alert('Stock purchase and expense recorded.')}
+function makeInvoice(){if(!val('invCustomer')||!val('invDesc')||num('invUnit')<=0)return alert('Enter customer, description and unit price.');let total=num('invQty')*num('invUnit'),type=val('docType');let inv={id:Date.now(),number:(type==='Invoice'?'INV-':'QUO-')+(db.invoices.length+1).toString().padStart(4,'0'),type,date:today(),due:val('invDue'),customer:val('invCustomer'),contact:val('invContact'),desc:val('invDesc'),qty:num('invQty'),unit:num('invUnit'),total,paid:type==='Invoice'?num('invPaid'):0};db.invoices.unshift(inv);if(inv.paid>0)db.income.unshift({date:today(),desc:'Payment received – '+inv.number+' – '+inv.customer,amount:inv.paid,method:'Not specified'});save();previewInvoice(inv)}
+function previewInvoice(i){let s=db.settings;let paid=i.paid||0;el('invoicePrint').style.display='block';el('invoicePrint').innerHTML=`<div style="max-width:700px;margin:auto;padding:18px;color:#17212b"><div style="display:flex;justify-content:space-between;gap:20px"><div><h2 style="margin:0">${esc(s.business||'Khalanga Printing & Branding')}</h2><p>${esc(s.contact||'Business contact details')}</p></div><div style="text-align:right"><h1>${i.type.toUpperCase()}</h1><b>${i.number}</b><p>Date: ${i.date}<br>Due: ${i.due||'On receipt'}</p></div></div><hr><h3>Bill to</h3><b>${esc(i.customer)}</b><p>${esc(i.contact)}</p><table><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Total</th></tr><tr><td>${esc(i.desc)}</td><td>${i.qty}</td><td>${money(i.unit)}</td><td>${money(i.total)}</td></tr></table><h2 style="text-align:right">Total: ${money(i.total)}</h2><p style="text-align:right">Paid: ${money(paid)}<br><b>Balance: ${money(i.total-paid)}</b></p><hr><h3>Banking details</h3><p>${esc(s.bank||'Add banking details in Settings')}</p><p>Thank you for your business.</p><div class="no-print actions"><button class="btn" onclick="window.print()">Print / Save PDF</button><button class="btn alt" onclick="el('invoicePrint').style.display='none'">Close preview</button></div></div>`;el('invoicePrint').scrollIntoView({behavior:'smooth'})}
+function esc(t){return String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderAll(){let inc=db.income.reduce((a,x)=>a+x.amount,0)+db.jobs.reduce((a,x)=>a+x.paid,0),exp=db.expenses.reduce((a,x)=>a+x.amount,0),due=db.invoices.filter(x=>x.type==='Invoice').reduce((a,x)=>a+Math.max(0,x.total-x.paid),0);el('mIncome').textContent=money(inc);el('mExpense').textContent=money(exp);el('mProfit').textContent=money(inc-exp);el('mDue').textContent=money(due);
+el('recent').innerHTML=[...db.jobs.slice(0,4).map(x=>({date:x.date,text:'Job: '+x.customer+' – '+x.desc})),...db.expenses.slice(0,3).map(x=>({date:x.date,text:'Expense: '+x.desc+' '+money(x.amount)})),...db.income.slice(0,3).map(x=>({date:x.date,text:'Income: '+x.desc+' '+money(x.amount)}))].slice(0,7).map(x=>`<div class="item"><b>${esc(x.text)}</b><div class="muted">${x.date}</div></div>`).join('')||'<div class="empty">No activity yet. Add your first job or transaction.</div>';
+el('jobList').innerHTML=db.jobs.map(x=>`<div class="item"><b>${esc(x.customer)} · ${esc(x.desc)}</b><div class="muted">${x.date} · ${x.qty} units · ${esc(x.status)}</div><div>${money(x.price)} · paid ${money(x.paid)} · balance ${money(x.price-x.paid)}</div></div>`).join('')||'<div class="empty">No jobs recorded.</div>';
+el('invoiceList').innerHTML=db.invoices.map(x=>`<div class="item"><b>${x.number} · ${esc(x.customer)}</b><div class="muted">${x.date} · ${x.type} · ${money(x.total)} · balance ${money(x.total-(x.paid||0))}</div><button class="btn alt" onclick="previewInvoice(db.invoices.find(a=>a.id===${x.id}))">Preview / PDF</button></div>`).join('')||'<div class="empty">No invoices or quotations yet.</div>';
+el('incomeList').innerHTML=db.income.map(x=>`<div class="item"><b>${esc(x.desc)}</b><div class="muted">${x.date} · ${esc(x.method)}</div>${money(x.amount)}</div>`).join('')||'<div class="empty">No income recorded.</div>';
+el('expenseList').innerHTML=db.expenses.map(x=>`<div class="item"><b>${esc(x.desc)}</b><div class="muted">${x.date} · ${esc(x.category)} · ${esc(x.supplier)}</div>${money(x.amount)}</div>`).join('')||'<div class="empty">No expenses recorded.</div>';
+el('stockList').innerHTML=db.stock.map(x=>`<div class="item"><b>${esc(x.name)}</b><div class="muted">${x.date} · ${x.qty} ${esc(x.unit)} · ${esc(x.supplier)}</div>${money(x.cost)}</div>`).join('')||'<div class="empty">No stock purchases recorded.</div>';
+let names=[...new Set([...db.jobs.map(x=>x.customer),...db.invoices.map(x=>x.customer)].filter(Boolean))];el('customerList').innerHTML=names.map(n=>`<div class="item"><b>${esc(n)}</b><div class="muted">${db.jobs.filter(x=>x.customer===n).length} jobs · ${db.invoices.filter(x=>x.customer===n).length} documents</div></div>`).join('')||'<div class="empty">Customers will appear here as you record jobs.</div>';
+}
+function renderReports(){let f=val('reportFrom')||'0000-01-01',t=val('reportTo')||'9999-12-31',within=x=>x>=f&&x<=t;let income=db.income.filter(x=>within(x.date)).reduce((a,x)=>a+x.amount,0)+db.jobs.filter(x=>within(x.date)).reduce((a,x)=>a+x.paid,0),expenses=db.expenses.filter(x=>within(x.date)).reduce((a,x)=>a+x.amount,0),sales=db.jobs.filter(x=>within(x.date)).reduce((a,x)=>a+x.price,0),mat=db.jobs.filter(x=>within(x.date)).reduce((a,x)=>a+x.cost,0);let by={};db.expenses.filter(x=>within(x.date)).forEach(x=>by[x.category]=(by[x.category]||0)+x.amount);el('reportOutput').innerHTML=`<h3>Income & expense statement</h3><p class="muted">${f} to ${t}</p><table><tr><td>Job sales value</td><td>${money(sales)}</td></tr><tr><td>Cash received (including job deposits)</td><td>${money(income)}</td></tr><tr><td>Expenses paid</td><td>${money(expenses)}</td></tr><tr><td>Estimated job material costs</td><td>${money(mat)}</td></tr><tr><th>Net cash movement</th><th>${money(income-expenses)}</th></tr></table><h3 style="margin-top:18px">Expense breakdown</h3>${Object.entries(by).map(([k,v])=>`<div class="item">${esc(k)} <b style="float:right">${money(v)}</b></div>`).join('')||'<p class="muted">No expenses in this period.</p>'}<p class="notice">This is a management summary, not a tax or audited financial statement. Job material estimates are shown separately and are not deducted again from cash movement if already entered as stock expenses.</p>`}
+function renderAnalysis(){let rev=db.jobs.reduce((a,x)=>a+x.price,0),cost=db.jobs.reduce((a,x)=>a+x.cost,0),ex=db.expenses.reduce((a,x)=>a+x.amount,0),count=db.jobs.length,margin=rev?((rev-cost)/rev*100):0;let best={};db.jobs.forEach(j=>best[j.desc]=(best[j.desc]||0)+j.price);let top=Object.entries(best).sort((a,b)=>b[1]-a[1])[0];el('analysis').innerHTML=`<p><b>Jobs recorded:</b> ${count}</p><p><b>Job sales value:</b> ${money(rev)}</p><p><b>Estimated job gross margin:</b> ${margin.toFixed(1)}%</p><p><b>Recorded expenses:</b> ${money(ex)}</p><p><b>Highest sales description:</b> ${top?esc(top[0])+' ('+money(top[1])+')':'Not enough data yet'}</p><hr><b>Recommendations</b><ul>${count<5?'<li>Record every job for at least one month before making pricing decisions.</li>':''}<li>Compare quoted material cost with actual material usage to identify wastage.</li><li>Review fixed expenses monthly and negotiate supplier or rental rates.</li><li>Follow up unpaid invoices weekly; request deposits before buying materials.</li><li>Promote your best-selling profitable services using photos of completed work.</li></ul>`}
+function parseVoice(){let s=val('voiceText');if(!s)return;let amount=(s.match(/(?:r|rand)\s*([0-9]+(?:[.,][0-9]{1,2})?)/i)||[])[1];let paid=(s.match(/(?:paid|deposit|received)\s*(?:r|rand)?\s*([0-9]+(?:[.,][0-9]{1,2})?)/i)||[])[1];el('voiceResult').innerHTML=`<b>Draft detected</b><p>${esc(s)}</p><p>Possible total amount: ${amount?money(Number(amount.replace(',','.'))):'Not detected'}<br>Possible payment/deposit: ${paid?money(Number(paid.replace(',','.'))):'Not detected'}</p><p class="muted">Please check the figures and enter the details in Jobs, Income or Expenses. This starter version does not automatically post voice transactions, to avoid incorrect financial entries.</p>`}
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;if(Speech){let rec=new Speech();rec.lang='en-ZA';rec.interimResults=true;rec.onstart=()=>el('voiceStatus').textContent='Listening…';rec.onresult=e=>{let out='';for(let i=0;i<e.results.length;i++)out+=e.results[i][0].transcript+' ';el('voiceText').value=out};rec.onend=()=>el('voiceStatus').textContent='Recording finished';el('micBtn').onclick=()=>{try{rec.start()}catch(e){el('voiceStatus').textContent='Already listening'}}}else{el('micBtn').onclick=()=>alert('Speech recognition is not supported in this browser. Try Chrome on Android. You can still type your entry.')}
+function saveSettings(){db.settings={business:val('setBusiness'),contact:val('setContact'),bank:val('setBank')};save();alert('Business details saved.')}
+function exportBackup(){let a=document.createElement('a'),blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='khalanga-business-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.jobs||!d.invoices||!d.expenses)throw Error();db=d;save();alert('Backup restored.')}catch(err){alert('That backup file is not valid.')}};r.readAsText(f)}
+if(db.settings.business)el('setBusiness').value=db.settings.business;if(db.settings.contact)el('setContact').value=db.settings.contact;if(db.settings.bank)el('setBank').value=db.settings.bank;
+renderAll();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
